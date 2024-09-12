@@ -20,7 +20,11 @@
  * @param {number} initialValue
  */
 function createAdder(initialValue = 0) {
-  // write code here
+  let sum = initialValue;
+  return function(...arg) {
+    sum += arg.reduce((a, b) => a + b, 0);
+    return sum;
+  };
 }
 
 module.exports = createAdder;
